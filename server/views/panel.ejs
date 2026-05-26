@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beit Perú — Panel de Operaciones</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/chat-assets/css/style.css" />
+  <link rel="stylesheet" href="/chat-assets/css/advisor.css" />
+  <style>
+    /* ══════════════════════════════════════════
+       PANEL UNIFICADO — Beit Perú
+    ══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0b0b14;
+      --surface:   #12121f;
+      --surface2:  #1a1a2e;
+      --border:    rgba(255,255,255,.08);
+      --accent:    #6c63ff;
+      --accent2:   #48c6ef;
+      --hot:       #ff4757;
+      --green:     #2ed573;
+      --text:      #e8e8f0;
+      --muted:     #8888aa;
+      --nav-h:     58px;
+    }
+
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow: hidden; }
+
+    /* ── Navbar top ─────────────────────────────── */
+    .p-nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(12,12,22,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0;
+      z-index: 100;
+      padding: 0 20px;
+    }
+
+    .p-nav__brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 14px; font-weight: 700;
+      color: #fff; text-decoration: none;
+      margin-right: 20px;
+      flex-shrink: 0;
+    }
+    .p-nav__brand .logo-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .p-nav__tabs {
+      display: flex; gap: 2px; flex: 1;
+    }
+
+    .p-tab {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: none; background: transparent;
+      color: var(--muted); cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 500;
+      transition: all .18s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+    .p-tab:hover { color: var(--text); background: rgba(255,255,255,.05); }
+    .p-tab.active {
+      color: #fff;
+      background: rgba(108,99,255,.18);
+      border: 1px solid rgba(108,99,255,.3);
+    }
+    .p-tab .tab-icon { font-size: 16px; }
+
+    .p-tab .hot-badge {
+      position: absolute; top: 4px; right: 4px;
+      width: 9px; height: 9px;
+      background: var(--hot);
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      display: none;
+      animation: pulse-badge 1.5s infinite;
+    }
+    @keyframes pulse-badge {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.4); }
+    }
+    .p-tab .hot-badge.visible { display: block; }
+
+    .p-nav__right {
+      display: flex; align-items: center; gap: 12px;
+      margin-left: auto; flex-shrink: 0;
+    }
+    .p-nav__store-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; border-radius: 10px;
+      color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: opacity .2s, transform .15s;
+    }
+    .p-nav__store-btn:hover { opacity: .88; transform: translateY(-1px); }
+
+    .p-nav__status {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--muted);
+    }
+    .p-nav__status .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 6px var(--green);
+    }
+
+    /* ── Main layout ────────────────────────────── */
+    .p-main {
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0; bottom: 0;
+      display: flex;
+    }
+
+    /* ── Paneles / tabs ─────────────────────────── */
+    .p-pane {
+      display: none;
+      width: 100%; height: 100%;
+    }
+    .p-pane.active { display: flex; }
+
+    /* ══ TAB: CHAT ══ */
+    #pane-chat {
+      /* hereda el layout de .app del chat original */
+    }
+    /* Override: el .app del chat ocupa todo el contenedor */
+    #pane-chat .app {
+      width: 100%; height: 100%;
+      border-radius: 0;
+    }
+
+    /* ══ TAB: ASESOR ══ */
+    #pane-advisor {
+      flex-direction: column;
+    }
+    /* El login overlay del asesor se muestra centrado dentro del pane */
+    #pane-advisor .login-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 10;
+    }
+    #pane-advisor .advisor-panel {
+      flex: 1; overflow: hidden;
+    }
+
+    /* ══ TAB: TIENDA ══ */
+    #pane-store {
+      align-items: stretch;
+    }
+    #pane-store iframe {
+      width: 100%; height: 100%; border: none;
+    }
+
+    /* ── Advisor topbar override (sin posición fixed) ── */
+    #pane-advisor .topbar {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* ── Login card en advisor pane ── */
+    #pane-advisor .login-card {
+      transform: none;
+      position: relative;
+      top: auto; left: auto;
+    }
+
+    /* ── Notificación de cliente caliente (toast) ── */
+    #hot-toast {
+      position: fixed;
+      top: 70px; right: 20px;
+      background: linear-gradient(135deg, #ff4757, #ff6b81);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 14px; font-weight: 600;
+      box-shadow: 0 8px 30px rgba(255,71,87,.4);
+      z-index: 9999;
+      display: none;
+      align-items: center; gap: 10px;
+      cursor: pointer;
+      animation: slideInRight .3s ease;
+      max-width: 300px;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(120%); opacity: 0; }
+      to   { transform: translateX(0);   opacity: 1; }
+    }
+    #hot-toast .toast-icon { font-size: 20px; }
+    #hot-toast .toast-close {
+      margin-left: auto; background: rgba(255,255,255,.2);
+      border: none; color: #fff; width: 22px; height: 22px;
+      border-radius: 50%; cursor: pointer; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .p-tab span.tab-label { display: none; }
+      .p-tab { padding: 8px 12px; }
+      .p-nav__status { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     NAVBAR UNIFICADO
+══════════════════════════════════════════════════ -->
+<nav class="p-nav">
+  <a href="/" class="p-nav__brand">
+    <span class="logo-dot"></span>
+    Beit Perú
+  </a>
+
+  <div class="p-nav__tabs">
+    <button class="p-tab active" data-pane="pane-chat">
+      <span class="tab-icon">💬</span>
+      <span class="tab-label">Chat en vivo</span>
+    </button>
+    <button class="p-tab" data-pane="pane-advisor">
+      <span class="tab-icon">👔</span>
+      <span class="tab-label">Panel Asesor</span>
+      <span class="hot-badge" id="nav-hot-badge"></span>
+    </button>
+    <button class="p-tab" data-pane="pane-store">
+      <span class="tab-icon">🛒</span>
+      <span class="tab-label">Tienda</span>
+    </button>
+  </div>
+
+  <div class="p-nav__right">
+    <div class="p-nav__status">
+      <span class="dot"></span>
+      <span id="nav-status-text">En línea</span>
+    </div>
+    <a href="/" class="p-nav__store-btn" target="_blank">
+      🏪 Ver tienda completa
+    </a>
+  </div>
+</nav>
+
+<!-- Toast de cliente caliente (visible desde cualquier pestaña) -->
+<div id="hot-toast">
+  <span class="toast-icon">🔥</span>
+  <div>
+    <div id="toast-username" style="font-size:15px">Cliente detectado</div>
+    <div id="toast-msg" style="font-weight:400; font-size:12px; opacity:.85; margin-top:2px"></div>
+  </div>
+  <button class="toast-close" id="toast-close-btn">×</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     CONTENIDO PRINCIPAL
+══════════════════════════════════════════════════ -->
+<div class="p-main">
+
+  <!-- ── PESTAÑA: CHAT ── -->
+  <div class="p-pane active" id="pane-chat">
+    <!-- Layout completo del chat (copiado del index.ejs original) -->
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar__header">
+          <span class="sidebar__brand">💬 Chat Beit</span>
+          <button id="toggle-sidebar" class="toggle-btn" aria-label="Colapsar">‹</button>
+        </div>
+        <div class="sidebar__user">
+          <input type="text" id="username" placeholder="Tu nombre..." maxlength="24" autocomplete="off" />
+        </div>
+        <ul class="sidebar__list">
+          <li class="sidebar__item active"
+              data-mode="chat"
+              data-name="Chat Grupal"
+              data-sub="Mensajes en tiempo real"
+              data-avatar="🌐"
+              data-avatar-class="avatar--chat">
+            <div class="avatar avatar--chat">🌐</div>
+            <div class="sidebar__info">
+              <span class="sidebar__name">Chat Grupal</span>
+              <span class="sidebar__sub">En tiempo real</span>
+            </div>
+          </li>
+          <li class="sidebar__item"
+              data-mode="ai"
+              data-name="Asistente IA"
+              data-sub="Potenciado por Grok"
+              data-avatar="🤖"
+              data-avatar-class="avatar--ai">
+            <div class="avatar avatar--ai">🤖</div>
+            <div class="sidebar__info">
+              <span class="sidebar__name">Asistente IA</span>
+              <span class="sidebar__sub">Potenciado por Grok</span>
+            </div>
+          </li>
+        </ul>
+        <div class="sidebar__footer">
+          <button class="advisor-link" onclick="switchPane('pane-advisor')">
+            👔 Panel Asesor
+          </button>
+        </div>
+      </aside>
+
+      <main class="chat">
+        <div class="chat__header">
+          <div class="chat__header-left">
+            <div class="avatar avatar--chat" id="chat-avatar">🌐</div>
+            <div class="chat__info">
+              <span class="chat__name" id="chat-name">Chat Grupal</span>
+              <span class="chat__sub" id="chat-sub">En tiempo real</span>
+            </div>
+          </div>
+          <div class="chat__header-right">
+            <div class="online-dot"></div>
+            <span class="online-text">En línea</span>
+          </div>
+        </div>
+
+        <div id="transfer-banner" class="transfer-banner" style="display:none">
+          <div class="transfer-banner__icon">👔</div>
+          <div class="transfer-banner__text">
+            <strong id="transfer-name">Tu asesor</strong> se ha unido a la conversación
+          </div>
+        </div>
+
+        <div class="chat__messages" id="messages"></div>
+
+        <div id="ai-typing" class="chat__typing" style="display:none">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="typing-text">Escribiendo...</span>
+        </div>
+
+        <form class="chat__form" id="chat-form">
+          <input type="text" id="message" placeholder="Escribe un mensaje..." autocomplete="off" />
+          <button type="submit" class="send-btn" aria-label="Enviar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <!-- Overlay de transferencia -->
+    <div id="transfer-overlay" class="transfer-overlay" style="display:none">
+      <div class="transfer-card">
+        <div class="transfer-card__emoji">🎉</div>
+        <h2>¡Un asesor quiere atenderte!</h2>
+        <p id="transfer-message">Un experto está listo para ayudarte.</p>
+        <button id="accept-transfer" class="btn-primary">Hablar con el asesor</button>
+      </div>
+    </div>
+  </div><!-- /pane-chat -->
+
+  <!-- ── PESTAÑA: ASESOR ── -->
+  <div class="p-pane" id="pane-advisor" style="position:relative">
+
+    <!-- Login modal -->
+    <div id="login-overlay" class="login-overlay">
+      <div class="login-card">
+        <div class="login-card__logo">👔</div>
+        <h1>Panel de Asesor</h1>
+        <p>Accede para recibir alertas de clientes calientes</p>
+        <input type="text"     id="advisor-name"   placeholder="Tu nombre" value="Asesor 1" />
+        <input type="password" id="advisor-secret"  placeholder="Contraseña" value="advisor123" />
+        <button id="login-btn" class="btn-primary">Ingresar</button>
+        <div id="login-error" class="login-error" style="display:none">Contraseña incorrecta</div>
+      </div>
+    </div>
+
+    <!-- Panel principal del asesor -->
+    <div id="advisor-panel" class="advisor-panel" style="display:none; flex:1; overflow:hidden;">
+
+      <header class="topbar">
+        <div class="topbar__left">
+          <span class="topbar__brand">🔥 Panel de Asesor — Beit Perú</span>
+        </div>
+        <div class="topbar__right">
+          <div class="status-badge" id="status-badge">
+            <span class="status-dot"></span>
+            <span id="status-text">Conectado</span>
+          </div>
+          <span id="advisor-display-name" class="advisor-name-display"></span>
+        </div>
+      </header>
+
+      <div class="advisor-body">
+
+        <!-- Columna izquierda -->
+        <aside class="advisor-sidebar">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card__value" id="stat-total">—</div>
+              <div class="stat-card__label">Total alertas</div>
+            </div>
+            <div class="stat-card stat-card--hot">
+              <div class="stat-card__value" id="stat-pending">—</div>
+              <div class="stat-card__label">Pendientes</div>
+            </div>
+            <div class="stat-card stat-card--green">
+              <div class="stat-card__value" id="stat-confirmed">—</div>
+              <div class="stat-card__label">Confirmados</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value" id="stat-patterns">—</div>
+              <div class="stat-card__label">Patrones IA</div>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <span>🔥 Clientes Calientes</span>
+            <span class="badge" id="hot-count">0</span>
+          </div>
+          <div id="hot-alerts" class="hot-alerts">
+            <div class="empty-state">Esperando clientes calientes...</div>
+          </div>
+
+          <div class="section-title" style="margin-top:24px">
+            <span>🧠 Patrones del Modelo</span>
+            <button id="view-patterns-btn" class="btn-ghost">Ver todos</button>
+          </div>
+          <div id="top-patterns" class="top-patterns"></div>
+        </aside>
+
+        <!-- Columna derecha: chat con cliente -->
+        <main class="advisor-chat">
+          <div class="advisor-chat__empty" id="chat-empty">
+            <div class="advisor-chat__empty-icon">💬</div>
+            <p>Acepta una alerta para iniciar una conversación con el cliente</p>
+          </div>
+
+          <div id="active-session" style="display:none">
+            <div class="session-header" id="session-header">
+              <div class="session-client-info">
+                <div class="avatar avatar--hot">🔥</div>
+                <div>
+                  <strong id="session-client-name">Cliente</strong>
+                  <span id="session-trigger" class="session-trigger"></span>
+                </div>
+              </div>
+              <div class="session-controls">
+                <button id="feedback-yes" class="btn-feedback btn-feedback--yes">✓ Confirmado</button>
+                <button id="feedback-no"  class="btn-feedback btn-feedback--no">✗ Falso</button>
+                <button id="close-session" class="btn-ghost">Cerrar</button>
+              </div>
+            </div>
+            <div class="session-messages" id="session-messages"></div>
+            <form class="session-form" id="session-form">
+              <input type="text" id="session-input" placeholder="Escribe como asesor..." autocomplete="off" />
+              <button type="submit" class="send-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </main>
+
+      </div>
+    </div><!-- /advisor-panel -->
+
+    <!-- Modal patrones -->
+    <div id="patterns-modal" class="modal-overlay" style="display:none">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>🧠 Modelo Neuronal — Patrones de Compra</h2>
+          <button id="close-patterns" class="modal-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="add-pattern-form">
+            <input type="text" id="new-pattern" placeholder="Nuevo patrón (ej: quiero el plan)..." />
+            <select id="new-category">
+              <option value="purchase">Compra</option>
+              <option value="price">Precio</option>
+              <option value="urgency">Urgencia</option>
+              <option value="availability">Disponibilidad</option>
+              <option value="comparison">Comparación</option>
+              <option value="general">General</option>
+            </select>
+            <button id="add-pattern-btn" class="btn-primary">+ Agregar</button>
+          </div>
+          <div id="patterns-list" class="patterns-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="alert-sound" preload="auto">
+      <source src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA/+M4wAAAAAAAAAAAAEluZm8AAAAPAAAAAwAAAbAAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV////////////////////////////////////////////AAAAAExhdmM1OC4xMwAAAAAAAAAAAAAAACQDkAAAAAAAAbCRDWt7AAAA" type="audio/mpeg">
+    </audio>
+  </div><!-- /pane-advisor -->
+
+  <!-- ── PESTAÑA: TIENDA ── -->
+  <div class="p-pane" id="pane-store">
+    <iframe src="/" title="Beit Perú — Tienda" id="store-iframe" loading="lazy"></iframe>
+  </div>
+
+</div><!-- /p-main -->
+
+<script>window.INITIAL_MESSAGES = <%- JSON.stringify(messages) %>;</script>
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+// ══════════════════════════════════════════════
+//  NAVEGACIÓN ENTRE PESTAÑAS
+// ══════════════════════════════════════════════
+function switchPane(id) {
+  document.querySelectorAll('.p-tab').forEach(t => t.classList.toggle('active', t.dataset.pane === id));
+  document.querySelectorAll('.p-pane').forEach(p => p.classList.toggle('active', p.id === id));
+  // Cargar iframe de la tienda solo cuando se activa
+  if (id === 'pane-store') {
+    const iframe = document.getElementById('store-iframe');
+    if (!iframe.src || iframe.src === 'about:blank') iframe.src = '/';
+  }
+}
+
+document.querySelectorAll('.p-tab').forEach(btn => {
+  btn.addEventListener('click', () => switchPane(btn.dataset.pane));
+});
+</script>
+
+<!-- Chat JS -->
+<script src="/chat-assets/js/chat.js"></script>
+
+<!-- Advisor JS -->
+<script src="/chat-assets/js/advisor.js"></script>
+
+<script>
+// ══════════════════════════════════════════════
+//  TOAST DE CLIENTE CALIENTE GLOBAL
+//  (visible en cualquier pestaña activa)
+// ══════════════════════════════════════════════
+(function () {
+  var toast         = document.getElementById('hot-toast');
+  var toastUser     = document.getElementById('toast-username');
+  var toastMsg      = document.getElementById('toast-msg');
+  var toastClose    = document.getElementById('toast-close-btn');
+  var navBadge      = document.getElementById('nav-hot-badge');
+  var toastTimer    = null;
+
+  // Escuchar el evento hot:client del socket compartido
+  // El socket ya está creado en chat.js → window.socket no existe,
+  // pero podemos usar el socket global que socket.io crea automáticamente
+  // Creamos un segundo socket solo para el toast cross-tab
+  var toastSocket = io();
+
+  toastSocket.on('hot:client', function (alert) {
+    // Mostrar badge en la pestaña de asesor
+    navBadge.classList.add('visible');
+
+    // Solo mostrar toast si no estamos en el panel de asesor
+    var advisorActive = document.getElementById('pane-advisor').classList.contains('active');
+    if (advisorActive) return;
+
+    toastUser.textContent = '🔥 ' + alert.username + ' quiere comprar';
+    toastMsg.textContent  = '"' + (alert.triggerText || '').substring(0, 60) + '"';
+    toast.style.display   = 'flex';
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.style.display = 'none'; }, 7000);
+  });
+
+  toastClose.addEventListener('click', function () {
+    toast.style.display = 'none';
+    clearTimeout(toastTimer);
+  });
+
+  // Al hacer clic en el toast → ir al panel de asesor
+  toast.addEventListener('click', function (e) {
+    if (e.target === toastClose) return;
+    switchPane('pane-advisor');
+    navBadge.classList.remove('visible');
+    toast.style.display = 'none';
+  });
+
+  // Limpiar badge al entrar al panel de asesor
+  document.querySelectorAll('.p-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.dataset.pane === 'pane-advisor') navBadge.classList.remove('visible');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

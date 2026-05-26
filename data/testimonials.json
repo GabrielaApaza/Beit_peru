@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Andrés García",
+    "role": "CTO @ TechFlow",
+    "text": "El equipo de Beit superó todas nuestras expectativas. La plataforma de e-commerce que desarrollaron es robusta, rápida y estéticamente impecable.",
+    "rating": 5,
+    "imageUrl": "",
+    "approved": true,
+    "date": "2026-03-11"
+  },
+  {
+    "id": 2,
+    "name": "Elena Méndez",
+    "role": "Fundadora @ ArtCraft",
+    "text": "Gracias a la gestión de proyectos de Beit, pudimos lanzar nuestro marketplace en tiempo récord. El soporte post-venta es de primer nivel.",
+    "rating": 4,
+    "imageUrl": "",
+    "approved": true,
+    "date": "Hace 1 semana"
+  },
+  {
+    "id": 3,
+    "name": "Luis Fernando",
+    "role": "Director Comercial",
+    "text": "Implementaron un sistema de auditoría que nos permitió identificar fugas de capital en menos de un mes. 10/10.",
+    "rating": 5,
+    "imageUrl": "",
+    "approved": true,
+    "date": "Hace 2 semanas"
+  },
+  {
+    "id": 4,
+    "name": "Sofía Valdés",
+    "role": "Emprendedora",
+    "text": "La integración con Culqi fue perfecta. Mis clientes ahora pueden pagar con cualquier tarjeta sin problemas.",
+    "rating": 4,
+    "imageUrl": "",
+    "approved": true,
+    "date": "Actualizado hoy"
+  }
+]

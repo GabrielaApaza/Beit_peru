@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatPro — Asistente Inteligente</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/chat-assets/css/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__header">
+        <span class="sidebar__brand">💬 ChatPro</span>
+        <button id="toggle-sidebar" class="toggle-btn" aria-label="Colapsar">‹</button>
+      </div>
+
+      <div class="sidebar__user">
+        <input type="text" id="username" placeholder="Tu nombre..." maxlength="24" autocomplete="off" />
+      </div>
+
+      <ul class="sidebar__list">
+        <li class="sidebar__item active"
+            data-mode="chat"
+            data-name="Chat Grupal"
+            data-sub="Mensajes en tiempo real"
+            data-avatar="🌐"
+            data-avatar-class="avatar--chat">
+          <div class="avatar avatar--chat">🌐</div>
+          <div class="sidebar__info">
+            <span class="sidebar__name">Chat Grupal</span>
+            <span class="sidebar__sub">En tiempo real</span>
+          </div>
+        </li>
+        <li class="sidebar__item"
+            data-mode="ai"
+            data-name="Asistente IA"
+            data-sub="Potenciado por Grok"
+            data-avatar="🤖"
+            data-avatar-class="avatar--ai">
+          <div class="avatar avatar--ai">🤖</div>
+          <div class="sidebar__info">
+            <span class="sidebar__name">Asistente IA</span>
+            <span class="sidebar__sub">Potenciado por Grok</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="sidebar__footer">
+        <a href="/advisor" class="advisor-link" target="_blank">
+          👔 Panel Asesor
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main chat -->
+    <main class="chat">
+      <div class="chat__header">
+        <div class="chat__header-left">
+          <div class="avatar avatar--chat" id="chat-avatar">🌐</div>
+          <div class="chat__info">
+            <span class="chat__name" id="chat-name">Chat Grupal</span>
+            <span class="chat__sub" id="chat-sub">En tiempo real</span>
+          </div>
+        </div>
+        <div class="chat__header-right">
+          <div class="online-dot"></div>
+          <span class="online-text">En línea</span>
+        </div>
+      </div>
+
+      <!-- Notificación de transferencia a asesor -->
+      <div id="transfer-banner" class="transfer-banner" style="display:none">
+        <div class="transfer-banner__icon">👔</div>
+        <div class="transfer-banner__text">
+          <strong id="transfer-name">Tu asesor</strong> se ha unido a la conversación
+        </div>
+      </div>
+
+      <div class="chat__messages" id="messages"></div>
+
+      <div id="ai-typing" class="chat__typing" style="display:none">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="typing-text">Escribiendo...</span>
+      </div>
+
+      <form class="chat__form" id="chat-form">
+        <input type="text" id="message" placeholder="Escribe un mensaje..." autocomplete="off" />
+        <button type="submit" class="send-btn" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Alerta de transferencia overlay -->
+  <div id="transfer-overlay" class="transfer-overlay" style="display:none">
+    <div class="transfer-card">
+      <div class="transfer-card__emoji">🎉</div>
+      <h2>¡Un asesor quiere atenderte!</h2>
+      <p id="transfer-message">Un experto está listo para ayudarte.</p>
+      <button id="accept-transfer" class="btn-primary">Hablar con el asesor</button>
+    </div>
+  </div>
+
+  <script>window.INITIAL_MESSAGES = <%- JSON.stringify(messages) %>;</script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/chat-assets/js/chat.js"></script>
+</body>
+</html>

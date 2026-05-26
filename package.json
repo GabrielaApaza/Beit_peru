@@ -1,0 +1,39 @@
+{
+  "name": "beit-peru-integrated",
+  "version": "1.0.0",
+  "description": "Beit Perú Ecommerce + ChatSocketPro — Servidor unificado con MySQL, MongoDB, Socket.io, ElevenLabs y IA Grok",
+  "author": "Beit Perú",
+  "license": "ISC",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ai-sdk/xai": "^3.0.91",
+    "@elevenlabs/react": "^1.3.0",
+    "@emailjs/browser": "^4.4.1",
+    "@google/generative-ai": "^0.24.1",
+    "ai": "^6.0.185",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.2",
+    "mysql2": "^3.19.1",
+    "socket.io": "^4.8.3",
+    "uuid": "^14.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react-swc": "^3.10.2",
+    "nodemon": "^3.1.14",
+    "vite": "^6.4.2"
+  }
+}

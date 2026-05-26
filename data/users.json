@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "email": "admin@beitperu.com",
+    "password": "",
+    "name": "Administrador Beit",
+    "role": "Super Administrador",
+    "avatar": ""
+  },
+  {
+    "id": "1773239458569",
+    "email": "dainer2607@gmail.com",
+    "password": "Vargas260718",
+    "name": "Dainer Vargas",
+    "role": "Administrador",
+    "avatar": ""
+  },
+  {
+    "id": "1773343349201",
+    "email": "majo@gmail.com",
+    "password": "majo123",
+    "name": "Majo",
+    "role": "Administrador",
+    "avatar": ""
+  }
+]

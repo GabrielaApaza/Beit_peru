@@ -1,0 +1,262 @@
+[
+  {
+    "id": 1773343788166,
+    "user": "Majo",
+    "action": "Cambio de Foto de Perfil",
+    "target": "Majo",
+    "date": "12/3/2026, 14:29:48",
+    "status": "Completado",
+    "type": "update",
+    "severity": "low"
+  },
+  {
+    "id": 1773343368327,
+    "user": "Sistema",
+    "action": "Inicio de Sesión",
+    "target": "Panel Administrativo",
+    "date": "12/3/2026, 14:22:48",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773343359415,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "12/3/2026, 14:22:39",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773343351270,
+    "user": "Administrador",
+    "action": "Creación de Usuario",
+    "target": "Majo",
+    "date": "12/3/2026, 14:22:31",
+    "status": "Completado",
+    "type": "update",
+    "severity": "medium"
+  },
+  {
+    "id": 1773326947880,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "12/3/2026, 9:49:07",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773270613847,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 18:10:13",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773270589000,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 18:09:49",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773270440081,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 18:07:20",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773270423693,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 18:07:03",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773270400169,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 18:06:40",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773270250345,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 18:04:10",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773269912115,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 17:58:32",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773269860137,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 17:57:40",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773269836706,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 17:57:16",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773245397612,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 11:09:57",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773245133001,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 11:05:33",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773245076240,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 11:04:36",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773243382789,
+    "user": "Dainer Vargas",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 10:36:22",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773241769525,
+    "user": "Dainer Vargas",
+    "action": "Eliminación de Foto de Perfil",
+    "target": "Administrador Beit",
+    "date": "11/3/2026, 10:09:29",
+    "status": "Completado",
+    "type": "delete",
+    "severity": "medium"
+  },
+  {
+    "id": 1773241731186,
+    "user": "Dainer Vargas",
+    "action": "Inicio de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 10:08:51",
+    "status": "Exitoso",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1773241212925,
+    "user": "Administrador",
+    "action": "Cierre de Sesión",
+    "target": "Panel Administrativo",
+    "date": "11/3/2026, 10:00:12",
+    "status": "Completado",
+    "type": "security",
+    "severity": "low"
+  },
+  {
+    "id": 1,
+    "user": "Admin",
+    "action": "Publicación Proyectos",
+    "target": "E-learning Portal",
+    "date": "2024-03-10 09:45",
+    "status": "Exitoso",
+    "type": "publish",
+    "severity": "low"
+  },
+  {
+    "id": 2,
+    "user": "Admin",
+    "action": "Modificación de Perfil",
+    "target": "ventas@beitperu.com",
+    "date": "2024-03-10 09:12",
+    "status": "Modificado",
+    "type": "update",
+    "severity": "medium"
+  },
+  {
+    "id": 3,
+    "user": "Sistema",
+    "action": "Intento Fallido de Inicio",
+    "target": "192.168.1.1",
+    "date": "2024-03-10 08:30",
+    "status": "Bloqueado",
+    "type": "security",
+    "severity": "high"
+  },
+  {
+    "id": 4,
+    "user": "Admin",
+    "action": "Eliminación Testimonio",
+    "target": "ID #452 (Andrés G.)",
+    "date": "2024-03-09 23:15",
+    "status": "Completado",
+    "type": "delete",
+    "severity": "low"
+  },
+  {
+    "id": 5,
+    "user": "Admin",
+    "action": "Cambio de Configuración",
+    "target": "Pasarela Culqi",
+    "date": "2024-03-09 18:00",
+    "status": "Exitoso",
+    "type": "config",
+    "severity": "medium"
+  }
+]

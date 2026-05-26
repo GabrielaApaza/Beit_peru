@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (contienen API keys y credenciales)
+.env
+.env.local
+.env.*.local
+
+# Build del frontend React
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Caché
+.cache/
+dist/

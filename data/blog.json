@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "title": "Las mejores Laptops Gaming para comprar en Perú este 2026",
+    "excerpt": "Descubre qué modelos dominan el mercado peruano y cuáles ofrecen la mejor relación calidad-precio para gamers y profesionales IT.",
+    "content": "En este artículo analizamos las tendencias de hardware en Lima...",
+    "category": "Gaming",
+    "author": "Equipo Beit",
+    "date": "2026-04-10",
+    "imageUrl": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&q=80&w=800",
+    "slug": "mejores-laptops-gaming-peru-2026"
+  },
+  {
+    "id": 2,
+    "title": "Transformación Digital: ¿Por qué tu empresa en Lima necesita una infraestructura Cloud?",
+    "excerpt": "La eficiencia operativa y la seguridad de datos son pilares para el crecimiento empresarial. Te explicamos cómo dar el salto a la nube.",
+    "content": "La nube ha dejado de ser una opción para convertirse en una necesidad...",
+    "category": "IT Corporativo",
+    "author": "Ing. Carlos Mendoza",
+    "date": "2026-04-15",
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
+    "slug": "transformacion-digital-cloud-lima"
+  },
+  {
+    "id": 3,
+    "title": "Guía de Armado de PC: Consejos de expertos de Wilson a tu casa",
+    "excerpt": "Armar una PC puede ser intimidante. Aquí te damos los tips clave para no fallar en el intento y obtener el máximo rendimiento.",
+    "content": "Seleccionar los componentes es solo el primer paso...",
+    "category": "Hardware",
+    "author": "Tech Team Beit",
+    "date": "2026-04-18",
+    "imageUrl": "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&q=80&w=800",
+    "slug": "guia-armado-pc-peru"
+  }
+]
